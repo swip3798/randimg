@@ -1,7 +1,9 @@
 services:
   randimg:
-    build: .
+    image: ghcr.io/swip3798/randimg:latest
+    container_name: randimg
+    restart: unless-stopped
     ports:
       - "3000:3000"
     volumes:
-      - ./config.json5:/etc/randimg/config.json5
+      - ./config.json5:/etc/randimg/config.json5:ro

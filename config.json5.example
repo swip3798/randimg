@@ -1,0 +1,21 @@
+{
+    endpoints: {
+        backgrounds: {
+            path: "/background",
+            urls: [
+                "https://example.org/image/1",
+                "https://example.org/image/2",
+                "https://example.org/image/3",
+                "https://example.org/image/4",
+            ],
+        },
+        profilePics: {
+            path: "/profile",
+            urls: [
+                "https://example.org/image/5",
+                "https://example.org/image/6",
+                "https://example.org/image/7",
+            ],
+        },
+    },
+}
