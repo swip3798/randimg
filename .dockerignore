@@ -1,0 +1,7 @@
+/target
+/config.json5
+/config.json
+.git
+.gitignore
+Dockerfile
+.dockerignore
