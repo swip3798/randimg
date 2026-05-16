@@ -2,6 +2,11 @@
 name = "randimg"
 version = "0.1.0"
 edition = "2024"
+authors = ["Christian Schweigel"]
+license = "Apache-2.0"
+repository = "https://github.com/swip3798/randimg"
+homepage = "https://github.com/swip3798/randimg"
+description = "A simple HTTP server that serves random images from configurable endpoints"
 
 [dependencies]
 ahash = "0.8.12"
