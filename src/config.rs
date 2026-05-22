@@ -19,10 +19,12 @@ pub fn load_configuration() -> anyhow::Result<Config> {
     let json5 = read_to_string("./config.json5");
     let json = read_to_string("./config.json");
     let docker = read_to_string("/etc/randimg/config.json");
-    let config_str = match (json5, json, docker) {
-        (Ok(h), _, _) => h,
-        (_, Ok(j), _) => j,
-        (_, _, Ok(d)) => d,
+    let docker5 = read_to_string("/etc/randimg/config.json5");
+    let config_str = match (json5, json, docker, docker5) {
+        (Ok(h), _, _, _) => h,
+        (_, Ok(j), _, _) => j,
+        (_, _, Ok(d), _) => d,
+        (_, _, _, Ok(d5)) => d5,
         _ => return Err(anyhow::anyhow!("No configuration file found")),
     };
 
