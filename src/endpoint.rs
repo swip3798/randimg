@@ -9,6 +9,7 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use reqwest::Client;
+use serde::Serialize;
 
 use crate::config::{CONFIG, PATH_ENDPOINT_INDEX};
 
@@ -47,6 +48,11 @@ pub async fn endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
     Ok(response)
 }
 
+#[derive(Serialize)]
+struct JsonResponse<'s> {
+    url: &'s str,
+}
+
 pub async fn json_endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
     let path = path.as_str().trim_end_matches("/json");
     log::info!("Called json endpoint {:?}", path);
@@ -56,7 +62,11 @@ pub async fn json_endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
     if endpoint.is_none() {
         return Err(StatusCode::NOT_FOUND);
     }
-
     let endpoint = endpoint.unwrap();
-    Ok(Json(endpoint).into_response())
+
+    let url_idx = rand::random_range(0..endpoint.urls.len());
+    let url = &endpoint.urls[url_idx];
+    log::info!("Selected image {url:?}",);
+
+    Ok(Json(JsonResponse { url }).into_response())
 }
