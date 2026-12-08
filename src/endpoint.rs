@@ -1,18 +1,23 @@
 use std::sync::LazyLock;
 
 use anyhow::Context;
-use axum::{body::Body, extract::MatchedPath, http::StatusCode, response::Response};
+use axum::{
+    Json,
+    body::Body,
+    extract::MatchedPath,
+    http::StatusCode,
+    response::{IntoResponse, Response},
+};
 use reqwest::Client;
 
 use crate::config::{CONFIG, PATH_ENDPOINT_INDEX};
 
-static CLIENT: LazyLock<Client> = LazyLock::new(|| Client::new());
+static CLIENT: LazyLock<Client> = LazyLock::new(Client::new);
 
 pub async fn endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
     let endpoint = PATH_ENDPOINT_INDEX
         .get(path.as_str())
-        .map(|en| CONFIG.endpoints.get(en))
-        .flatten();
+        .and_then(|en| CONFIG.endpoints.get(en));
     if endpoint.is_none() {
         return Err(StatusCode::NOT_FOUND);
     }
@@ -38,4 +43,16 @@ pub async fn endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
         .body(Body::from_stream(stream))
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
     Ok(response)
+}
+
+pub async fn json_endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
+    let endpoint = PATH_ENDPOINT_INDEX
+        .get(path.as_str().trim_end_matches("/json"))
+        .and_then(|en| CONFIG.endpoints.get(en));
+    if endpoint.is_none() {
+        return Err(StatusCode::NOT_FOUND);
+    }
+
+    let endpoint = endpoint.unwrap();
+    Ok(Json(endpoint).into_response())
 }

@@ -2,9 +2,9 @@ use std::{fs::read_to_string, sync::LazyLock};
 
 use ahash::{HashMap, RandomState};
 use anyhow::Context;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Deserialize, Serialize, Debug, Clone)]
 pub struct EndpointConfig {
     pub path: String,
     pub urls: Vec<String>,

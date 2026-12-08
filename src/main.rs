@@ -12,6 +12,11 @@ async fn main() {
 
     for endpoint in CONFIG.endpoints.values() {
         app = app.route(&endpoint.path, get(endpoint::endpoint));
+        println!("{}/json", endpoint.path);
+        app = app.route(
+            &format!("{}/json", endpoint.path),
+            get(endpoint::json_endpoint),
+        );
     }
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000")
         .await
