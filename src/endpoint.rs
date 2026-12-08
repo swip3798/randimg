@@ -15,6 +15,7 @@ use crate::config::{CONFIG, PATH_ENDPOINT_INDEX};
 static CLIENT: LazyLock<Client> = LazyLock::new(Client::new);
 
 pub async fn endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
+    log::info!("Called image endpoint {:?}", path.as_str());
     let endpoint = PATH_ENDPOINT_INDEX
         .get(path.as_str())
         .and_then(|en| CONFIG.endpoints.get(en));
@@ -29,6 +30,7 @@ pub async fn endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
 
     let url_idx = rand::random_range(0..endpoint.urls.len());
     let url = &endpoint.urls[url_idx];
+    log::info!("Selected image {url:?}",);
     let res = CLIENT
         .get(url)
         .send()
@@ -46,8 +48,10 @@ pub async fn endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
 }
 
 pub async fn json_endpoint(path: MatchedPath) -> Result<Response, StatusCode> {
+    let path = path.as_str().trim_end_matches("/json");
+    log::info!("Called json endpoint {:?}", path);
     let endpoint = PATH_ENDPOINT_INDEX
-        .get(path.as_str().trim_end_matches("/json"))
+        .get(path)
         .and_then(|en| CONFIG.endpoints.get(en));
     if endpoint.is_none() {
         return Err(StatusCode::NOT_FOUND);

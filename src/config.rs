@@ -16,7 +16,7 @@ pub struct Config {
 }
 
 pub fn load_configuration() -> anyhow::Result<Config> {
-    let json5 = read_to_string("./config.json5");
+    let json5 = read_to_string("./config.json5.example");
     let json = read_to_string("./config.json");
     let docker = read_to_string("/etc/randimg/config.json");
     let docker5 = read_to_string("/etc/randimg/config.json5");
